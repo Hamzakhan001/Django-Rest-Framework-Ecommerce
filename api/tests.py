@@ -1,3 +1,25 @@
 from django.test import TestCase
+from api.models import Order, User
+from django.urls import reverse
+from rest_framework import status
 
 # Create your tests here.
+
+
+class UserOrderTestCase(TestCase):
+    def setUp(self):
+        user1 = User.objects.create(username='user1', password='test1')
+        user2 = User.objects.create(username='user2', password='test2')
+        Order.objects.create(user=user1)
+        Order.objects.create(user=user2)
+        Order.objects.create(user=user1)
+
+    def test_user_order_endpoint_retrieves_only_authenticated_user_orders(self):
+        user = User.objects.get(username='user1')
+        self.client.force_login(user)
+        response = self.client.get(reverse('user-orders'))
+
+        assert response.status_code == 200
+        data = response.json()
+        self.assertTrue(all(order['user'] == user.id for order in data))
+        print(data)

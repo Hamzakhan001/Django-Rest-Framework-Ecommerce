@@ -45,3 +45,10 @@ class OrderSerializer(serializers.ModelSerializer):
         model = Order
         fields = ('order_id', 'created_at', 'user',
                   'status', 'items', 'total_price')
+
+
+class ProductInfoSerializer(serializers.Serializer):
+    # get all products,count, max_price
+    products = ProductSerializer(many=True)
+    count = serializers.IntegerField()
+    max_price = serializers.FloatField()
