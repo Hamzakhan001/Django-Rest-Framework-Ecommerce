@@ -1,0 +1,12 @@
+GET http://localhost:8000/products/ HTTP/1.1
+
+
+
+POST http://localhost:8000/products/ HTTP/1.1
+Content-Type: application/application/json
+{
+    "name":"Tel",
+    "price":23,
+    "stock":12,
+    "description":"This is tel details"
+}
